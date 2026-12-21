@@ -1,5 +1,3 @@
-# JAZZY: the firmware package built from source/ on Linux x86-64, where JieLi's toolchain runs natively.
-# A pushed v* tag publishes the package to that tag's release.
 name: Build JAZZY firmware
 on:
   push:
