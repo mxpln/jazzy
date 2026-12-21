@@ -9,7 +9,8 @@
 #define HALF_WORDS (HALF_FRAMES * 2u)
 #define DAC_TICKS 544u            /* TIMER4 ticks per I2S frame (24 MHz / 44,117.6 Hz) */
 #define CPU_AVG (4096u / HALF_FRAMES)   /* halves the load meter averages: ~93 ms whatever the half */
-#define OUT_SHIFT 7               /* Q15 -> 24-bit, -6 dBFS ceiling (M0f ran clean at -18 dBFS) */
+#define OUT_SHIFT 8               /* Q15 -> 24-bit, 0 dBFS ceiling: +6 dB louder than 7 (-6 dBFS). Fits: the click clamps
+                                   * to +-32767, x256 = 8388352 < 2^23 (M0f ran clean at -18 dBFS) */
 
 static int32_t abuf[2u * HALF_WORDS] __attribute__((section(".lowbuf"), aligned(4)));
 
